@@ -1,0 +1,1745 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AyudasYa — Guía de Ayudas del Estado Español</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f7f5f0;
+    --surface: #ffffff;
+    --surface2: #f0ede6;
+    --border: #e0dbd0;
+    --accent: #c0392b;
+    --accent2: #e67e22;
+    --accent3: #27ae60;
+    --text: #1a1a1a;
+    --muted: #7a7060;
+    --tag: #ffeaa7;
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  /* HEADER */
+  header {
+    background: var(--accent);
+    color: white;
+    padding: 0;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    box-shadow: 0 2px 20px rgba(192,57,43,0.3);
+  }
+
+  .header-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 16px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 1.4rem;
+    letter-spacing: -0.5px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .logo-badge {
+    background: rgba(255,255,255,0.2);
+    font-size: 0.65rem;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border-radius: 4px;
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  .search-wrap {
+    flex: 1;
+    max-width: 420px;
+    position: relative;
+  }
+
+  #searchInput {
+    width: 100%;
+    padding: 10px 16px 10px 40px;
+    border-radius: 10px;
+    border: none;
+    background: rgba(255,255,255,0.15);
+    color: white;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.875rem;
+    outline: none;
+    transition: background 0.2s;
+  }
+
+  #searchInput::placeholder { color: rgba(255,255,255,0.6); }
+  #searchInput:focus { background: rgba(255,255,255,0.25); }
+
+  .search-icon {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    opacity: 0.7;
+    font-size: 0.9rem;
+  }
+
+  /* LAYOUT */
+  .layout {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 32px 24px;
+    display: grid;
+    grid-template-columns: 240px 1fr;
+    gap: 28px;
+    align-items: start;
+  }
+
+  /* SIDEBAR NAV */
+  .sidenav {
+    position: sticky;
+    top: 80px;
+    background: var(--surface);
+    border-radius: 14px;
+    border: 1px solid var(--border);
+    overflow: hidden;
+  }
+
+  .sidenav-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+    padding: 14px 16px 10px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 16px;
+    font-size: 0.82rem;
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.15s;
+    border-left: 3px solid transparent;
+    text-decoration: none;
+  }
+
+  .nav-item:hover { background: var(--surface2); color: var(--text); }
+  .nav-item.active { border-left-color: var(--accent); color: var(--accent); background: #fff5f5; font-weight: 500; }
+  .nav-icon { font-size: 1rem; flex-shrink: 0; }
+
+  /* MAIN CONTENT */
+  .content { display: flex; flex-direction: column; gap: 24px; }
+
+  /* HERO */
+  .hero {
+    background: linear-gradient(135deg, #c0392b 0%, #96281b 100%);
+    border-radius: 16px;
+    padding: 32px;
+    color: white;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '🇪🇸';
+    position: absolute;
+    right: 24px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 5rem;
+    opacity: 0.15;
+  }
+
+  .hero h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.6rem;
+    font-weight: 800;
+    line-height: 1.2;
+    margin-bottom: 8px;
+  }
+
+  .hero p {
+    font-size: 0.9rem;
+    opacity: 0.85;
+    font-weight: 300;
+    max-width: 500px;
+    line-height: 1.6;
+  }
+
+  .hero-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 16px;
+  }
+
+  .hero-tag {
+    background: rgba(255,255,255,0.15);
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 500;
+  }
+
+  /* CATEGORY SECTION */
+  .cat-section {
+    background: var(--surface);
+    border-radius: 14px;
+    border: 1px solid var(--border);
+    overflow: hidden;
+    animation: fadeUp 0.4s ease both;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .cat-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 20px 24px;
+    border-bottom: 1px solid var(--border);
+    cursor: pointer;
+    user-select: none;
+    transition: background 0.15s;
+  }
+
+  .cat-header:hover { background: var(--surface2); }
+
+  .cat-emoji { font-size: 1.5rem; }
+
+  .cat-title-wrap { flex: 1; }
+
+  .cat-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+  }
+
+  .cat-subtitle {
+    font-size: 0.78rem;
+    color: var(--muted);
+    font-weight: 300;
+    margin-top: 2px;
+  }
+
+  .cat-toggle {
+    font-size: 0.8rem;
+    color: var(--muted);
+    transition: transform 0.25s;
+  }
+
+  .cat-toggle.open { transform: rotate(180deg); }
+
+  .cat-body {
+    display: none;
+    padding: 0;
+  }
+
+  .cat-body.open { display: block; }
+
+  /* AYUDA ITEM */
+  .ayuda {
+    padding: 20px 24px;
+    border-bottom: 1px solid var(--border);
+    transition: background 0.15s;
+  }
+
+  .ayuda:last-child { border-bottom: none; }
+  .ayuda:hover { background: #fffbf8; }
+
+  .ayuda-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 8px;
+  }
+
+  .ayuda-name {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  .ayuda-importe {
+    background: var(--accent);
+    color: white;
+    font-size: 0.72rem;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 6px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .ayuda-desc {
+    font-size: 0.84rem;
+    color: var(--muted);
+    line-height: 1.65;
+    font-weight: 300;
+    margin-bottom: 12px;
+  }
+
+  .ayuda-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+
+  .ayuda-block {
+    background: var(--surface2);
+    border-radius: 8px;
+    padding: 10px 12px;
+  }
+
+  .ayuda-block-title {
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+
+  .ayuda-block ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .ayuda-block li {
+    font-size: 0.8rem;
+    color: var(--text);
+    font-weight: 300;
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+    line-height: 1.4;
+  }
+
+  .ayuda-block li::before {
+    content: '·';
+    color: var(--accent);
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  .ayuda-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .ayuda-where {
+    font-size: 0.78rem;
+    color: var(--accent2);
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .ayuda-link {
+    font-size: 0.78rem;
+    color: var(--accent);
+    text-decoration: none;
+    font-weight: 500;
+    border: 1px solid rgba(192,57,43,0.3);
+    padding: 4px 10px;
+    border-radius: 6px;
+    transition: all 0.15s;
+  }
+
+  .ayuda-link:hover { background: var(--accent); color: white; }
+
+  /* SEARCH RESULTS */
+  #noResults {
+    text-align: center;
+    padding: 60px 20px;
+    color: var(--muted);
+    display: none;
+  }
+
+  #noResults h3 { font-family: 'Syne', sans-serif; margin-bottom: 8px; }
+
+  /* FOOTER */
+  footer {
+    text-align: center;
+    padding: 32px 24px;
+    color: var(--muted);
+    font-size: 0.78rem;
+    font-weight: 300;
+    border-top: 1px solid var(--border);
+    line-height: 1.8;
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    .layout { grid-template-columns: 1fr; }
+    .sidenav { position: static; display: none; }
+    .ayuda-grid { grid-template-columns: 1fr; }
+    .hero h1 { font-size: 1.3rem; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="logo">
+      🏛️ AyudasYa
+      <span class="logo-badge">España</span>
+    </div>
+    <div class="search-wrap">
+      <span class="search-icon">🔍</span>
+      <input type="text" id="searchInput" placeholder="Busca una ayuda: paro, vivienda, bebé…" oninput="search(this.value)">
+    </div>
+  </div>
+</header>
+
+<div class="layout">
+
+  <!-- SIDEBAR -->
+  <nav class="sidenav">
+    <div class="sidenav-title">Categorías</div>
+    <a class="nav-item active" onclick="scrollTo('paro')"><span class="nav-icon">💼</span> Desempleo / Paro</a>
+    <a class="nav-item" onclick="scrollTo('familia')"><span class="nav-icon">👨‍👩‍👧</span> Familia e Hijos</a>
+    <a class="nav-item" onclick="scrollTo('vivienda')"><span class="nav-icon">🏠</span> Vivienda</a>
+    <a class="nav-item" onclick="scrollTo('discapacidad')"><span class="nav-icon">♿</span> Discapacidad</a>
+    <a class="nav-item" onclick="scrollTo('dependencia')"><span class="nav-icon">🤝</span> Dependencia</a>
+    <a class="nav-item" onclick="scrollTo('pensiones')"><span class="nav-icon">👴</span> Pensiones</a>
+    <a class="nav-item" onclick="scrollTo('autonomos')"><span class="nav-icon">🧑‍💻</span> Autónomos</a>
+    <a class="nav-item" onclick="scrollTo('becas')"><span class="nav-icon">🎓</span> Becas</a>
+    <a class="nav-item" onclick="scrollTo('emergencia')"><span class="nav-icon">🆘</span> Emergencia Social</a>
+    <a class="nav-item" onclick="scrollTo('inmigracion')"><span class="nav-icon">🌍</span> Inmigración</a>
+    <a class="nav-item" onclick="scrollTo('violencia')"><span class="nav-icon">💜</span> Violencia de Género</a>
+    <a class="nav-item" onclick="scrollTo('mayores')"><span class="nav-icon">🧓</span> Personas Mayores</a>
+  </nav>
+
+  <!-- CONTENT -->
+  <main class="content">
+
+    <div class="hero">
+      <h1>Guía completa de ayudas del Estado español</h1>
+      <p>Toda la información sobre prestaciones, subsidios y ayudas públicas en un solo lugar. Sin registro, sin publicidad, gratis.</p>
+      <div class="hero-tags">
+        <span class="hero-tag">✅ Información actualizada 2024</span>
+        <span class="hero-tag">🔒 Sin datos personales</span>
+        <span class="hero-tag">📱 Funciona sin internet</span>
+      </div>
+    </div>
+
+    <div id="noResults">
+      <h3>No se encontraron resultados</h3>
+      <p>Prueba con otras palabras: "paro", "bebé", "alquiler", "jubilación"…</p>
+    </div>
+
+    <!-- ===== DESEMPLEO ===== -->
+    <div class="cat-section" id="paro">
+      <div class="cat-header" onclick="toggle(this)">
+        <span class="cat-emoji">💼</span>
+        <div class="cat-title-wrap">
+          <div class="cat-title">Desempleo y Paro</div>
+          <div class="cat-subtitle">Prestaciones contributivas, subsidios y ayudas del SEPE</div>
+        </div>
+        <span class="cat-toggle open">▼</span>
+      </div>
+      <div class="cat-body open">
+
+        <div class="ayuda" data-tags="paro desempleo sepe prestacion contributiva trabajo cotizacion">
+          <div class="ayuda-top">
+            <div class="ayuda-name">Prestación por desempleo (Paro contributivo)</div>
+            <div class="ayuda-importe">70-50% base reguladora</div>
+          </div>
+          <div class="ayuda-desc">La prestación principal si te quedas sin trabajo habiendo cotizado. Los primeros 180 días cobras el 70% de tu base reguladora y el resto el 50%.</div>
+          <div class="ayuda-grid">
+            <div class="ayuda-block">
+              <div class="ayuda-block-title">Requisitos</div>
+              <ul>
+                <li>Mínimo 360 días cotizados en los últimos 6 años</li>
+                <li>Situación legal de desempleo (no dimitir)</li>
+                <li>No tener 65 años ni pensión de jubilación</li>
+                <li>Estar inscrito como demandante de empleo</li>
+              </ul>
+            </div>
+            <div class="ayuda-block">
+              <div class="ayuda-block-title">Duración</div>
+              <ul>
+                <li>360-539 días cotizados → 4 meses</li>
+                <li>540-719 días → 6 meses</li>
+                <li>720-899 días → 8 meses</li>
+                <li>Máximo 2 años (con 2.160 días cotizados)</li>
+              </ul>
+            </div>
+          </div>
+          <div class="ayuda-footer">
+            <span class="ayuda-where">📍 SEPE — oficina o sede.sepe.es</span>
+            <a class="ayuda-link" href="https://sede.sepe.es" target="_blank">Solicitar online →</a>
+          </div>
+        </div>
+
+        <div class="ayuda" data-tags="subsidio desempleo paro agotado mayores 45 52 años responsabilidades familiares">
+          <div class="ayuda-top">
+            <div class="ayuda-name">Subsidio por desempleo</div>
+            <div class="ayuda-importe">~570 €/mes</div>
+          </div>
+          <div class="ayuda-desc">Para quienes han agotado la prestación contributiva o no tienen suficientes cotizaciones. Incluye el subsidio para mayores de 52 años con condiciones especiales.</div>
+          <div class="ayuda-grid">
+            <div class="ayuda-block">
+              <div class="ayuda-block-title">Tipos principales</div>
+              <ul>
+                <li>Haber agotado la prestación contributiva</li>
+                <li>Con cargas familiares (con pocos cotizados)</li>
+                <li>Mayores de 52 años (subsidio especial)</li>
+                <li>Emigrantes retornados</li>
+              </ul>
+            </div>
+            <div class="ayuda-block">
+              <div class="ayuda-block-title">Importe y duración</div>
+              <ul>
+                <li>80% IPREM mensual (~570€)</li>
+                <li>Duración: 6 meses prorrogables</li>
+                <li>Mayores 52 años: hasta jubilación</li>
+                <li>Cotiza para jubilación mientras lo cobras</li>
+              </ul>
+            </div>
+          </div>
+          <div class="ayuda-footer">
+            <span class="ayuda-where">📍 SEPE — solicitar en 15 días hábiles</span>
+            <a class="ayuda-link" href="https://sede.sepe.es" target="_blank">Solicitar →</a>
+          </div>
+        </div>
+
+        <div class="ayuda" data-tags="PIVE programa activacion empleo renta activa insercion RAI larga duracion">
+          <div class="ayuda-top">
+            <div class="ayuda-name">Renta Activa de Inserción (RAI)</div>
+            <div class="ayuda-importe">~570 €/mes</div>
+          </div>
+          <div class="ayuda-desc">Para desempleados de larga duración, mayores de 45 años, con discapacidad, emigrantes retornados o víctimas de violencia de género que han agotado otras prestaciones.</div>
+          <div class="ayuda-grid">
+            <div class="ayuda-block">
+              <div class="ayuda-block-title">Requisitos</div>
+              <ul>
+                <li>Desempleado de larga duración (12+ meses)</li>
+                <li>Mayor de 45 años</li>
+                <li>Ingresos mensuales inferiores al 75% del SMI</li>
+                <li>No haber cobrado la RAI en el año anterior</li>
+              </ul>
+            </div>
+            <div class="ayuda-block">
+              <div class="ayuda-block-title">Condiciones</div>
+              <ul>
+                <li>Duración: 11 meses</li>
+                <li>Máximo 3 veces en la vida</li>
+                <li>Obligatorio participar en actividades de empleo</li>
+                <li>Compatible con trabajo a tiempo parcial</li>
+              </ul>
+            </div>
+          </div>
+          <div class="ayuda-footer">
+            <span class="ayuda-where">📍 SEPE</span>
+            <a class="ayuda-link" href="https://sede.sepe.es" target="_blank">Más info →</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ===== FAMILIA ===== -->
+    <div class="cat-section" id="familia">
+      <div class="cat-header" onclick="toggle(this)">
+        <span class="cat-emoji">👨‍👩‍👧</span>
+        <div class="cat-title-wrap">
+          <div class="cat-title">Familia e Hijos</div>
+          <div class="cat-subtitle">Cheque bebé, bajas, familia numerosa y más</div>
+        </div>
+        <span class="cat-toggle">▼</span>
+      </div>
+      <div class="cat-body">
+
+        <div class="ayuda" data-tags="baja maternidad paternidad nacimiento bebe hijo parto adopcion permiso parental">
+          <div class="ayuda-top">
+            <div class="ayuda-name">Permiso por nacimiento (Maternidad / Paternidad)</div>
+            <div class="ayuda-importe">100% base reguladora</div>
+          </div>
+          <div class="ayuda-desc">Desde 2021 ambos progenitores tienen 16 semanas cada uno, intransferibles. Se cobra el 100% del sueldo. Incluye adopciones y acogimientos.</div>
+          <div class="ayuda-grid">
+            <div class="ayuda-block">
+              <div class="ayuda-block-title">Requisitos</div>
+              <ul>
+                <li>Estar dado de alta en la Seguridad Social</li>
+                <li>Cotización mínima según edad (0 si menor de 21 años)</li>
+                <li>Menores de 26: 90 días cotizados</li>
+                <li>26 o más años: 180 días en últimos 7 años</li>
+              </ul>
+            </div>
+            <div class="ayuda-block">
+              <div class="ayuda-block-title">Duración y forma</div>
+              <ul>
+                <li>16 semanas cada progenitor</li>
+                <li>6 semanas obligatorias justo tras el parto</li>
+                <li>Las otras 10 se pueden usar hasta que el bebé cumpla 12 meses</li>
+                <li>Se puede disfrutar a tiempo parcial</li>
+              </ul>
+            </div>
+          </div>
+          <div class="ayuda-footer">
+            <span class="ayuda-where">📍 INSS / tu empresa lo tramita</span>
+            <a class="ayuda-link" href="https://www.seg-social.es" target="_blank">Seguridad Social →</a>
+          </div>
+        </div>
+
+        <div class="ayuda" data-tags="prestacion hijo menor nacimiento familiar 100 euros cheque bebe">
+          <div class="ayuda-top">
+            <div class="ayuda-name">Prestación por nacimiento o adopción</div>
+            <div class="ayuda-importe">1.000 € pago único</div>
+          </div>
+          <div class="ayuda-desc">Pago único de 1.000€ por nacimiento o adopción de hijo para familias con ingresos limitados. En familias numerosas, monoparentales o con discapacidad no hay límite de ingresos.</div>
+          <div class="ayuda-grid">
+            <div class="ayuda-block">
+              <div class="ayuda-block-title">Requisitos</div>
+              <ul>
+                <li>Residente legal en España</li>
+                <li>Ingresos anuales inferiores a ciertos límites</li>
+                <li>No cobertura por otro régimen público</li>
+                <li>Solicitarlo antes de 5 años del nacimiento</li>
+              </ul>
+            </div>
+            <div class="ayuda-block">
+              <div class="ayuda-block-title">Casos sin límite de renta</div>
+              <ul>
+                <li>Familia numerosa o monoparental</li>
+                <li>Madre o hijo con discapacidad ≥33%</li>
+                <li>Parto múltiple</li>
+                <li>Familia en riesgo de exclusión</li>
+              </ul>
+            </div>
+          </div>
+          <div class="ayuda-footer">
+            <span class="ayuda-where">📍 INSS o Seguridad Social online</span>
+            <a class="ayuda-link" href="https://www.seg-social.es" target="_blank">Solicitar →</a>
+          </div>
+        </div>
+
+        <div class="ayuda" data-tags="hijo menor discapacidad prestacion familiar IMV ingreso minimo vital familia">
+          <div class="ayuda-top">
+            <div class="ayuda-name">Prestación por hijo a cargo</div>
+            <div class="ayuda-importe">28 – 588 €/mes</div>
+          </div>
+          <div class="ayuda-desc">Para familias con hijos menores de 18 años (o mayores con discapacidad) con ingresos reducidos. El importe varía según la renta familiar y si el hijo tiene discapacidad.</div>
+          <div class="ayuda-grid">
+            <div class="ayuda-block">
+              <div class="ayuda-block-title">Importes según caso</div>
+              <ul>
+                <li>Hijo sin discapacidad: ~28€/mes</li>
+                <li>Discapacidad 33-65%: 97€/mes</li>
+                <li>Discapacidad 65-74%: 391€/mes</li>
+                <li>Discapacidad ≥75% con ayuda de terceros: 588€/mes</li>
+              </ul>
+            </div>
+            <div class="ayuda-block">
+              <div class="ayuda-block-title">Requisitos</div>
+              <ul>
+                <li>Residencia legal en España</li>
+                <li>Ingresos anuales por debajo del límite</li>
+                <li>No estar en acogimiento</li>
+                <li>El hijo debe convivir con el solicitante</li>
+              </ul>
+            </div>
+          </div>
+          <div class="ayuda-footer">
+            <span class="ayuda-where">📍 INSS</span>
+            <a class="ayuda-link" href="https://www.seg-social.es" target="_blank">Más info →</a>
+          </div>
+        </div>
+
+        <div class="ayuda" data-tags="familia numerosa titulo descuento transporte impuestos beneficios">
+          <div class="ayuda-top">
+            <div class="ayuda-name">Título de Familia Numerosa</div>
+            <div class="ayuda-importe">Descuentos y beneficios</div>
+          </div>
+          <div class="ayuda-desc">Reconocimiento oficial que da acceso a numerosos descuentos: transporte, matrículas universitarias, impuestos, tarifas de suministros y más.</div>
+          <div class="ayuda-grid">
+            <div class="ayuda-block">
+              <div class="ayuda-block-title">Quién puede solicitarlo</div>
+              <ul>
+                <li>3 o más hijos (general)</li>
+                <li>2 hijos si uno tiene discapacidad ≥33%</li>
+                <li>2 hijos si son gemelos o parto múltiple</li>
+                <li>Familia monoparental con 2 hijos</li>
+              </ul>
+            </div>
+            <div class="ayuda-block">
+              <div class="ayuda-block-title">Beneficios principales</div>
+              <ul>
+                <li>50% descuento Renfe y autobús interurbano</li>
+                <li>Reducción matrícula universitaria</li>
+                <li>Beneficios fiscales en IRPF</li>
+                <li>Prioridad en guarderías públicas</li>
+              </ul>
+            </div>
+          </div>
+          <div class="ayuda-footer">
+            <span class="ayuda-where">📍 Comunidad Autónoma correspondiente</span>
+            <a class="ayuda-link" href="https://www.mdsocialesa2030.gob.es" target="_blank">Más info →</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ===== VIVIENDA ===== -->
+    <div class="cat-section" id="vivienda">
+      <div class="cat-header" onclick="toggle(this)">
+        <span class="cat-emoji">🏠</span>
+        <div class="cat-title-wrap">
+          <div class="cat-title">Vivienda</div>
+          <div class="cat-subtitle">Ayudas al alquiler, compra e hipoteca</div>
+        </div>
+        <span class="cat-toggle">▼</span>
+      </div>
+      <div class="cat-body">
+
+        <div class="ayuda" data-tags="bono alquiler joven 250 euros mensual vivienda arrendamiento">
+          <div class="ayuda-top">
+            <div class="ayuda-name">Bono Alquiler Joven</div>
+            <div class="ayuda-importe">250 €/mes (2 años)</div>
+          </div>
+          <div class="ayuda-desc">Ayuda directa de 250€ al mes durante 2 años para jóvenes de hasta 35 años con ingresos bajos que viven de alquiler o quieren alquilar su primera vivienda.</div>
+          <div class="ayuda-grid">
+            <div class="ayuda-block">
+              <div class="ayuda-block-title">Requisitos</div>
+              <ul>
+                <li>Tener entre 18 y 35 años</li>
+                <li>Ingresos inferiores a 3 veces el IPREM (~24.000€ brutos/año)</li>
+                <li>Que la vivienda sea habitual y permanente</li>
+                <li>Alquiler máximo de 600€/mes (900€ en ciertas ciudades)</li>
+              </ul>
+            </div>
+            <div class="ayuda-block">
+              <div class="ayuda-block-title">Cómo pedirlo</div>
+              <ul>
+                <li>Solicitud en la Comunidad Autónoma</li>
+                <li>Necesitas contrato de alquiler vigente</li>
+                <li>Justificante de ingresos (declaración IRPF)</li>
+                <li>El pago llega directamente a tu cuenta</li>
+              </ul>
+            </div>
+          </div>
+          <div class="ayuda-footer">
+            <span class="ayuda-where">📍 Comunidad Autónoma (cada una gestiona el suyo)</span>
+            <a class="ayuda-link" href="https://www.mivau.gob.es" target="_blank">Más info →</a>
+          </div>
+        </div>
+
+        <div class="ayuda" data-tags="ayuda alquiler vivienda habitual subsidio inquilino arrendatario rentas bajas">
+          <div class="ayuda-top">
+            <div class="ayuda-name">Ayuda al alquiler (Plan Estatal de Vivienda)</div>
+            <div class="ayuda-importe">Hasta 40% del alquiler</div>
+          </div>
+          <div class="ayuda-desc">Subvenciones autonómicas para ayudar a pagar el alquiler a hogares con ingresos limitados. El porcentaje y condiciones varían por comunidad.</div>
+          <div class="ayuda-grid">
+            <div class="ayuda-block">
+              <div class="ayuda-block-title">Requisitos generales</div>
+              <ul>
+                <li>Ingresos del hogar inferiores a 3 veces el IPREM</li>
+                <li>Vivienda como residencia habitual</li>
+                <li>No ser propietario de otra vivienda</li>
+                <li>Estar al corriente de pagos de alquiler</li>
+              </ul>
+            </div>
+            <div class="ayuda-block">
+              <div class="ayuda-block-title">Colectivos prioritarios</div>
+              <ul>
+                <li>Mayores de 65 años</li>
+                <li>Personas con discapacidad</li>
+                <li>Víctimas de violencia de género</li>
+                <li>Familias con menores</li>
+              </ul>
+            </div>
+          </div>
+          <div class="ayuda-footer">
+            <span class="ayuda-where">📍 Consejería de Vivienda de tu Comunidad Autónoma</span>
+            <a class="ayuda-link" href="https://www.mivau.gob.es" target="_blank">Ver plan →</a>
+          </div>
+        </div>
+
+        <div class="ayuda" data-tags="hipoteca aval ICO joven compra vivienda primera primera primera">
+          <div class="ayuda-top">
+            <div class="ayuda-name">Aval ICO para compra de vivienda</div>
+            <div class="ayuda-importe">Hasta 20% del precio</div>
+          </div>
+          <div class="ayuda-desc">El Estado avala hasta el 20% del precio de la vivienda para que jóvenes y familias con menores puedan obtener hipoteca del 100% sin ahorros iniciales.</div>
+          <div class="ayuda-grid">
+            <div class="ayuda-block">
+              <div class="ayuda-block-title">Quién puede pedirlo</div>
+              <ul>
+                <li>Menores de 35 años</li>
+                <li>Familias con hijos menores a cargo</li>
+                <li>Ingresos inferiores a 37.800€ brutos/año</li>
+                <li>Primera vivienda habitual en España</li>
+              </ul>
+            </div>
+            <div class="ayuda-block">
+              <div class="ayuda-block-title">Condiciones</div>
+              <ul>
+                <li>Precio máximo de la vivienda: 300.000€</li>
+                <li>El aval cubre el 20% (25% con hijos)</li>
+                <li>Se solicita en el banco que concede la hipoteca</li>
+                <li>Plazo máximo del aval: 10 años</li>
+              </ul>
+            </div>
+          </div>
+          <div class="ayuda-footer">
+            <span class="ayuda-where">📍 Entidades financieras adheridas al ICO</span>
+            <a class="ayuda-link" href="https://www.ico.es" target="_blank">Ver bancos →</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ===== DISCAPACIDAD ===== -->
+    <div class="cat-section" id="discapacidad">
+      <div class="cat-header" onclick="toggle(this)">
+        <span class="cat-emoji">♿</span>
+        <div class="cat-title-wrap">
+          <div class="cat-title">Discapacidad</div>
+          <div class="cat-subtitle">Prestaciones, reconocimiento y adaptaciones</div>
+        </div>
+        <span class="cat-toggle">▼</span>
+      </div>
+      <div class="cat-body">
+
+        <div class="ayuda" data-tags="incapacidad permanente absoluta total parcial pension invalidez laboral">
+          <div class="ayuda-top">
+            <div class="ayuda-name">Incapacidad Permanente</div>
+            <div class="ayuda-importe">Según cotización</div>
+          </div>
+          <div class="ayuda-desc">Pensión para trabajadores que por enfermedad o accidente ven reducida o anulada su capacidad laboral de forma definitiva. Hay 4 grados según la severidad.</div>
+          <div class="ayuda-grid">
+            <div class="ayuda-block">
+              <div class="ayuda-block-title">Grados</div>
+              <ul>
+                <li>Parcial: reduce rendimiento en ≥33% (24 meses de indemnización)</li>
+                <li>Total: no puede hacer su trabajo habitual</li>
+                <li>Absoluta: no puede hacer ningún trabajo</li>
+                <li>Gran invalidez: necesita ayuda de terceros</li>
+              </ul>
+            </div>
+            <div class="ayuda-block">
+              <div class="ayuda-block-title">Importes aproximados</div>
+              <ul>
+                <li>Parcial: pago único (24 meses de base)</li>
+                <li>Total: 55% de la base reguladora</li>
+                <li>Absoluta: 100% de la base reguladora</li>
+                <li>Gran invalidez: 100% + 45% adicional</li>
+              </ul>
+            </div>
+          </div>
+          <div class="ayuda-footer">
+            <span class="ayuda-where">📍 INSS</span>
+            <a class="ayuda-link" href="https://www.seg-social.es" target="_blank">Solicitar →</a>
+          </div>
+        </div>
+
+        <div class="ayuda" data-tags="certificado reconocimiento discapacidad grado valoracion IMSERSO">
+          <div class="ayuda-top">
+            <div class="ayuda-name">Reconocimiento del grado de discapacidad</div>
+            <div class="ayuda-importe">Gratuito</div>
+          </div>
+          <div class="ayuda-desc">El certificado oficial de discapacidad abre la puerta a prestaciones, beneficios fiscales, reserva de puestos de trabajo, bonificaciones y más. Es el primer paso.</div>
+          <div class="ayuda-grid">
+            <div class="ayuda-block">
+              <div class="ayuda-block-title">Documentación necesaria</div>
+              <ul>
+                <li>DNI o NIE</li>
+                <li>Informes médicos actualizados</li>
+                <li>Informe de situación social (si aplica)</li>
+                <li>Solicitud en el Centro de Valoración</li>
+              </ul>
+            </div>
+            <div class="ayuda-block">
+              <div class="ayuda-block-title">Beneficios con ≥33%</div>
+              <ul>
+                <li>Deducciones fiscales en IRPF</li>
+                <li>Cuota reducida en seguros</li>
+                <li>Reserva de empleo público (5-7%)</li>
+                <li>Acceso a productos de apoyo IMSERSO</li>
+              </ul>
+            </div>
+          </div>
+          <div class="ayuda-footer">
+            <span class="ayuda-where">📍 Centro Base de tu Comunidad Autónoma</span>
+            <a class="ayuda-link" href="https://www.imserso.es" target="_blank">IMSERSO →</a>
+          </div>
+        </div>
+
+        <div class="ayuda" data-tags="pension no contributiva discapacidad sin cotizacion sin trabajo">
+          <div class="ayuda-top">
+            <div class="ayuda-name">Pensión no contributiva de invalidez</div>
+            <div class="ayuda-importe">~517 €/mes</div>
+          </div>
+          <div class="ayuda-desc">Para personas con discapacidad igual o superior al 65% que no tienen cotizaciones suficientes para una pensión contributiva y carecen de ingresos suficientes.</div>
+          <div class="ayuda-grid">
+            <div class="ayuda-block">
+              <div class="ayuda-block-title">Requisitos</div>
+              <ul>
+                <li>Discapacidad reconocida ≥65%</li>
+                <li>Residir en España los últimos 5 años</li>
+                <li>Ingresos inferiores al importe de la pensión</li>
+                <li>No percibir otra pensión pública</li>
+              </ul>
+            </div>
+            <div class="ayuda-block">
+              <div class="ayuda-block-title">Importe 2024</div>
+              <ul>
+                <li>Importe íntegro: ~517€/mes</li>
+                <li>Se cobra en 14 pagas</li>
+                <li>Complemento si necesita ayuda de terceros</li>
+                <li>Revisable anualmente</li>
+              </ul>
+            </div>
+          </div>
+          <div class="ayuda-footer">
+            <span class="ayuda-where">📍 IMSERSO o Comunidad Autónoma</span>
+            <a class="ayuda-link" href="https://www.imserso.es" target="_blank">Solicitar →</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ===== DEPENDENCIA ===== -->
+    <div class="cat-section" id="dependencia">
+      <div class="cat-header" onclick="toggle(this)">
+        <span class="cat-emoji">🤝</span>
+        <div class="cat-title-wrap">
+          <div class="cat-title">Dependencia</div>
+          <div class="cat-subtitle">Ley de Dependencia, cuidadores y servicios</div>
+        </div>
+        <span class="cat-toggle">▼</span>
+      </div>
+      <div class="cat-body">
+
+        <div class="ayuda" data-tags="ley dependencia grado valoracion SAAD cuidados residencia ayuda domicilio">
+          <div class="ayuda-top">
+            <div class="ayuda-name">Reconocimiento de la situación de dependencia</div>
+            <div class="ayuda-importe">Primer paso obligatorio</div>
+          </div>
+          <div class="ayuda-desc">Antes de recibir cualquier ayuda de la Ley de Dependencia, hay que solicitar una valoración. Hay 3 grados: Moderada (I), Severa (II) y Gran Dependencia (III).</div>
+          <div class="ayuda-grid">
+            <div class="ayuda-block">
+              <div class="ayuda-block-title">Documentación</div>
+              <ul>
+                <li>DNI o NIE del solicitante</li>
+                <li>Informes médicos recientes</li>
+                <li>Informe social</li>
+                <li>Formulario de solicitud</li>
+              </ul>
+            </div>
+            <div class="ayuda-block">
+              <div class="ayuda-block-title">Servicios disponibles</div>
+              <ul>
+                <li>Ayuda a domicilio (SAD)</li>
+                <li>Teleasistencia</li>
+                <li>Centro de día o noche</li>
+                <li>Residencia permanente</li>
+              </ul>
+            </div>
+          </div>
+          <div class="ayuda-footer">
+            <span class="ayuda-where">📍 Servicios Sociales de tu Ayuntamiento</span>
+            <a class="ayuda-link" href="https://www.imserso.es" target="_blank">IMSERSO →</a>
+          </div>
+        </div>
+
+        <div class="ayuda" data-tags="cuidador familiar prestacion economica dependencia familiar no profesional">
+          <div class="ayuda-top">
+            <div class="ayuda-name">Prestación económica para cuidados en el entorno familiar</div>
+            <div class="ayuda-importe">153 – 747 €/mes</div>
+          </div>
+          <div class="ayuda-desc">Dinero para la persona dependiente cuando un familiar (no profesional) se hace cargo de sus cuidados en casa. El cuidador debe darse de alta en la Seguridad Social.</div>
+          <div class="ayuda-grid">
+            <div class="ayuda-block">
+              <div class="ayuda-block-title">Importes por grado (2024)</div>
+              <ul>
+                <li>Grado I (Moderada): ~153€/mes</li>
+                <li>Grado II (Severa): ~268–430€/mes</li>
+                <li>Grado III (Gran dependencia): ~430–747€/mes</li>
+                <li>Revisable anualmente</li>
+              </ul>
+            </div>
+            <div class="ayuda-block">
+              <div class="ayuda-block-title">Requisitos del cuidador</div>
+              <ul>
+                <li>Ser familiar o del entorno del dependiente</li>
+                <li>Convivir o estar cerca</li>
+                <li>Alta en SS (cotiza para jubilación)</li>
+                <li>Formación básica en cuidados</li>
+              </ul>
+            </div>
+          </div>
+          <div class="ayuda-footer">
+            <span class="ayuda-where">📍 Comunidad Autónoma, tras resolución de grado</span>
+            <a class="ayuda-link" href="https://www.imserso.es" target="_blank">Más info →</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ===== PENSIONES ===== -->
+    <div class="cat-section" id="pensiones">
+      <div class="cat-header" onclick="toggle(this)">
+        <span class="cat-emoji">👴</span>
+        <div class="cat-title-wrap">
+          <div class="cat-title">Pensiones</div>
+          <div class="cat-subtitle">Jubilación, viudedad, orfandad e incapacidad</div>
+        </div>
+        <span class="cat-toggle">▼</span>
+      </div>
+      <div class="cat-body">
+
+        <div class="ayuda" data-tags="jubilacion pension contributiva ordinaria anticipada edad retiro trabajo">
+          <div class="ayuda-top">
+            <div class="ayuda-name">Pensión de Jubilación ordinaria</div>
+            <div class="ayuda-importe">Según cotización</div>
+          </div>
+          <div class="ayuda-desc">La pensión principal al retirarse del trabajo. En 2024 la edad ordinaria es 65 años (con 38 años cotizados) o 66 años y 6 meses en otros casos.</div>
+          <div class="ayuda-grid">
+            <div class="ayuda-block">
+              <div class="ayuda-block-title">Requisitos 2024</div>
+              <ul>
+                <li>65 años con 38 años y 3 meses cotizados</li>
+                <li>O 66 años y 6 meses con menos cotizado</li>
+                <li>Mínimo 15 años cotizados</li>
+                <li>2 años en los últimos 15</li>
+              </ul>
+            </div>
+            <div class="ayuda-block">
+              <div class="ayuda-block-title">Cálculo</div>
+              <ul>
+                <li>Base: media de los últimos 25 años</li>
+                <li>15 años cotizados = 50% de la base</li>
+                <li>Aumenta cada año hasta el 100%</li>
+                <li>Mínimo garantizado si hay cónyuge a cargo</li>
+              </ul>
+            </div>
+          </div>
+          <div class="ayuda-footer">
+            <span class="ayuda-where">📍 INSS — solicitar 3 meses antes de jubilarse</span>
+            <a class="ayuda-link" href="https://www.seg-social.es" target="_blank">Calcular pensión →</a>
+          </div>
+        </div>
+
+        <div class="ayuda" data-tags="viudedad pension fallecimiento conyuge pareja muerte">
+          <div class="ayuda-top">
+            <div class="ayuda-name">Pensión de viudedad</div>
+            <div class="ayuda-importe">52% – 70% base reguladora</div>
+          </div>
+          <div class="ayuda-desc">Para el cónyuge o pareja de hecho del fallecido. El porcentaje sube al 70% en familias con hijos a cargo y bajos ingresos. También para parejas de hecho (con 2 años de inscripción).</div>
+          <div class="ayuda-grid">
+            <div class="ayuda-block">
+              <div class="ayuda-block-title">Requisitos</div>
+              <ul>
+                <li>El fallecido tenía cotizaciones suficientes</li>
+                <li>Matrimonio o pareja de hecho registrada</li>
+                <li>No haber sido condenado por violencia de género</li>
+                <li>Separados: depende de si hay pensión compensatoria</li>
+              </ul>
+            </div>
+            <div class="ayuda-block">
+              <div class="ayuda-block-title">Porcentajes</div>
+              <ul>
+                <li>General: 52% de la base reguladora</li>
+                <li>Con cargas familiares: 70%</li>
+                <li>Mayores de 65 años: puede subir al 60%</li>
+                <li>Compatible con trabajo propio</li>
+              </ul>
+            </div>
+          </div>
+          <div class="ayuda-footer">
+            <span class="ayuda-where">📍 INSS — solicitar en 3 meses desde fallecimiento</span>
+            <a class="ayuda-link" href="https://www.seg-social.es" target="_blank">Solicitar →</a>
+          </div>
+        </div>
+
+        <div class="ayuda" data-tags="pension no contributiva jubilacion sin cotizacion mayores pobres">
+          <div class="ayuda-top">
+            <div class="ayuda-name">Pensión no contributiva de jubilación</div>
+            <div class="ayuda-importe">~517 €/mes</div>
+          </div>
+          <div class="ayuda-desc">Para mayores de 65 años sin cotizaciones suficientes para pensión contributiva y con ingresos muy bajos. No hace falta haber trabajado.</div>
+          <div class="ayuda-grid">
+            <div class="ayuda-block">
+              <div class="ayuda-block-title">Requisitos</div>
+              <ul>
+                <li>65 o más años</li>
+                <li>Residir en España 10 años entre 16 y 65 años (2 consecutivos)</li>
+                <li>Ingresos inferiores al importe de la pensión</li>
+                <li>No tener otra pensión pública</li>
+              </ul>
+            </div>
+            <div class="ayuda-block">
+              <div class="ayuda-block-title">Importe</div>
+              <ul>
+                <li>Íntegra: ~517€/mes (14 pagas)</li>
+                <li>Se reduce si hay ingresos parciales</li>
+                <li>Si convive con familiares: se tiene en cuenta la renta familiar</li>
+                <li>Complemento de vivienda disponible</li>
+              </ul>
+            </div>
+          </div>
+          <div class="ayuda-footer">
+            <span class="ayuda-where">📍 IMSERSO o Comunidad Autónoma</span>
+            <a class="ayuda-link" href="https://www.imserso.es" target="_blank">Solicitar →</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ===== AUTÓNOMOS ===== -->
+    <div class="cat-section" id="autonomos">
+      <div class="cat-header" onclick="toggle(this)">
+        <span class="cat-emoji">🧑‍💻</span>
+        <div class="cat-title-wrap">
+          <div class="cat-title">Autónomos</div>
+          <div class="cat-subtitle">Cese de actividad, bonificaciones y tarifa plana</div>
+        </div>
+        <span class="cat-toggle">▼</span>
+      </div>
+      <div class="cat-body">
+
+        <div class="ayuda" data-tags="tarifa plana autonomo cuota reducida inicio emprendedor nuevo alta">
+          <div class="ayuda-top">
+            <div class="ayuda-name">Tarifa plana para nuevos autónomos</div>
+            <div class="ayuda-importe">80 €/mes (1er año)</div>
+          </div>
+          <div class="ayuda-desc">Cuota reducida de la Seguridad Social para quienes se dan de alta por primera vez como autónomos. 80€ el primer año y descuento el segundo si los ingresos son bajos.</div>
+          <div class="ayuda-grid">
+            <div class="ayuda-block">
+              <div class="ayuda-block-title">Condiciones</div>
+              <ul>
+                <li>Primera vez que te das de alta como autónomo</li>
+                <li>No haber sido autónomo en los últimos 2 años</li>
+                <li>80€/mes los primeros 12 meses</li>
+                <li>2º año: 80€ si ingresos por debajo del SMI</li>
+              </ul>
+            </div>
+            <div class="ayuda-block">
+              <div class="ayuda-block-title">Colectivos con más beneficios</div>
+              <ul>
+                <li>Mujeres menores de 35 años: 12 meses más</li>
+                <li>Menores de 30 años en general</li>
+                <li>Víctimas de violencia de género</li>
+                <li>Personas con discapacidad ≥33%</li>
+              </ul>
+            </div>
+          </div>
+          <div class="ayuda-footer">
+            <span class="ayuda-where">📍 Se solicita al darse de alta en la TGSS</span>
+            <a class="ayuda-link" href="https://www.seg-social.es" target="_blank">TGSS →</a>
+          </div>
+        </div>
+
+        <div class="ayuda" data-tags="cese actividad autonomo paro cierre negocio prestacion desempleo">
+          <div class="ayuda-top">
+            <div class="ayuda-name">Prestación por cese de actividad (paro autónomos)</div>
+            <div class="ayuda-importe">70% base reguladora</div>
+          </div>
+          <div class="ayuda-desc">El "paro" para autónomos al cerrar el negocio por causas económicas, técnicas, o de fuerza mayor. Se debe haber cotizado la contingencia de cese de actividad.</div>
+          <div class="ayuda-grid">
+            <div class="ayuda-block">
+              <div class="ayuda-block-title">Causas que dan derecho</div>
+              <ul>
+                <li>Pérdidas del 10% en un año (excluido 1er año)</li>
+                <li>Deudas que impidan continuar</li>
+                <li>Fuerza mayor (COVID, catástrofe…)</li>
+                <li>Divorcio o separación si era negocio familiar</li>
+              </ul>
+            </div>
+            <div class="ayuda-block">
+              <div class="ayuda-block-title">Requisitos</div>
+              <ul>
+                <li>Cotizado 12 meses continuados a cese de actividad</li>
+                <li>Estar al corriente de pagos a la SS</li>
+                <li>No tener 65 años ni pensión de jubilación</li>
+                <li>Darse de baja en Hacienda y SS</li>
+              </ul>
+            </div>
+          </div>
+          <div class="ayuda-footer">
+            <span class="ayuda-where">📍 Mutua colaboradora o SEPE</span>
+            <a class="ayuda-link" href="https://sede.sepe.es" target="_blank">Solicitar →</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ===== BECAS ===== -->
+    <div class="cat-section" id="becas">
+      <div class="cat-header" onclick="toggle(this)">
+        <span class="cat-emoji">🎓</span>
+        <div class="cat-title-wrap">
+          <div class="cat-title">Becas y Ayudas al Estudio</div>
+          <div class="cat-subtitle">MEC, universitarias, FP y formación</div>
+        </div>
+        <span class="cat-toggle">▼</span>
+      </div>
+      <div class="cat-body">
+
+        <div class="ayuda" data-tags="beca mec ministerio educacion universidad general estudios convocatoria renta">
+          <div class="ayuda-top">
+            <div class="ayuda-name">Becas generales del Ministerio de Educación (MEC)</div>
+            <div class="ayuda-importe">Hasta 6.000 €/año</div>
+          </div>
+          <div class="ayuda-desc">Las becas más importantes para estudios universitarios y FP de grado superior. Cubren matrícula, renta fija por excelencia académica y cuantía variable según renta familiar.</div>
+          <div class="ayuda-grid">
+            <div class="ayuda-block">
+              <div class="ayuda-block-title">Tipos de cuantías</div>
+              <ul>
+                <li>Beca de matrícula: cubre el coste oficial</li>
+                <li>Cuantía fija ligada a renta: 1.700€</li>
+                <li>Cuantía fija por excelencia académica: hasta 1.500€</li>
+                <li>Cuantía variable: resto del presupuesto</li>
+              </ul>
+            </div>
+            <div class="ayuda-block">
+              <div class="ayuda-block-title">Requisitos</div>
+              <ul>
+                <li>Estudiante de universidad o FP superior público</li>
+                <li>Umbral de renta familiar (varía según miembros)</li>
+                <li>Créditos/asignaturas mínimas aprobadas</li>
+                <li>Convocatoria anual (julio–octubre)</li>
+              </ul>
+            </div>
+          </div>
+          <div class="ayuda-footer">
+            <span class="ayuda-where">📍 sede.educacion.gob.es — convocatoria anual en verano</span>
+            <a class="ayuda-link" href="https://sede.educacion.gob.es" target="_blank">Solicitar →</a>
+          </div>
+        </div>
+
+        <div class="ayuda" data-tags="beca comedor escolar infantil primaria secundaria educacion basica">
+          <div class="ayuda-top">
+            <div class="ayuda-name">Becas de comedor y libros escolares</div>
+            <div class="ayuda-importe">Variable por CCAA</div>
+          </div>
+          <div class="ayuda-desc">Ayudas para familias con rentas bajas que tienen hijos en colegios públicos. Cubren el comedor escolar y/o los libros de texto. Cada comunidad autónoma gestiona las suyas.</div>
+          <div class="ayuda-grid">
+            <div class="ayuda-block">
+              <div class="ayuda-block-title">Qué cubren</div>
+              <ul>
+                <li>Comedor escolar (total o parcial)</li>
+                <li>Libros de texto y material escolar</li>
+                <li>Transporte escolar en zonas rurales</li>
+                <li>Algunas CCAA: ropa y uniformes</li>
+              </ul>
+            </div>
+            <div class="ayuda-block">
+              <div class="ayuda-block-title">Cómo solicitarlas</div>
+              <ul>
+                <li>A través del propio colegio (inicio de curso)</li>
+                <li>Web de la Consejería de Educación</li>
+                <li>Servicios Sociales municipales</li>
+                <li>Plazo: generalmente junio–septiembre</li>
+              </ul>
+            </div>
+          </div>
+          <div class="ayuda-footer">
+            <span class="ayuda-where">📍 Consejería de Educación de tu Comunidad Autónoma</span>
+            <a class="ayuda-link" href="https://www.educacionyfp.gob.es" target="_blank">Ministerio Educación →</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ===== EMERGENCIA SOCIAL ===== -->
+    <div class="cat-section" id="emergencia">
+      <div class="cat-header" onclick="toggle(this)">
+        <span class="cat-emoji">🆘</span>
+        <div class="cat-title-wrap">
+          <div class="cat-title">Emergencia Social</div>
+          <div class="cat-subtitle">Renta mínima, IMV y ayudas de urgencia</div>
+        </div>
+        <span class="cat-toggle">▼</span>
+      </div>
+      <div class="cat-body">
+
+        <div class="ayuda" data-tags="ingreso minimo vital IMV renta minima exclusion social pobreza estado">
+          <div class="ayuda-top">
+            <div class="ayuda-name">Ingreso Mínimo Vital (IMV)</div>
+            <div class="ayuda-importe">470 – 1.583 €/mes</div>
+          </div>
+          <div class="ayuda-desc">Prestación estatal para hogares en situación de vulnerabilidad económica. El importe varía según el número de personas en el hogar y los ingresos existentes.</div>
+          <div class="ayuda-grid">
+            <div class="ayuda-block">
+              <div class="ayuda-block-title">Requisitos</div>
+              <ul>
+                <li>Residir en España de forma legal y continua (1 año)</li>
+                <li>Ingresos del hogar por debajo del umbral</li>
+                <li>Adultos de 23 a 65 años (o con menores a cargo)</li>
+                <li>No tener patrimonio que supere ciertos límites</li>
+              </ul>
+            </div>
+            <div class="ayuda-block">
+              <div class="ayuda-block-title">Importes 2024</div>
+              <ul>
+                <li>1 adulto sin hijos: ~470€/mes</li>
+                <li>2 adultos sin hijos: ~659€/mes</li>
+                <li>1 adulto + 1 hijo: ~659€/mes</li>
+                <li>Complemento por cada hijo: hasta 100€ adicional</li>
+              </ul>
+            </div>
+          </div>
+          <div class="ayuda-footer">
+            <span class="ayuda-where">📍 INSS — se solicita online o en oficinas</span>
+            <a class="ayuda-link" href="https://www.seg-social.es/wps/portal/wss/internet/IMV" target="_blank">Solicitar IMV →</a>
+          </div>
+        </div>
+
+        <div class="ayuda" data-tags="renta minima insercion autonómica comunidad autonoma exclusion social ayudas emergencia">
+          <div class="ayuda-top">
+            <div class="ayuda-name">Rentas mínimas autonómicas</div>
+            <div class="ayuda-importe">Variable por CCAA</div>
+          </div>
+          <div class="ayuda-desc">Además del IMV estatal, cada comunidad autónoma tiene su propia renta mínima. Son complementarias y en muchos casos se cobran juntas.</div>
+          <div class="ayuda-grid">
+            <div class="ayuda-block">
+              <div class="ayuda-block-title">Ejemplos por CCAA</div>
+              <ul>
+                <li>País Vasco: Renta de Garantía de Ingresos (~700€)</li>
+                <li>Navarra: Renta de Inclusión Social</li>
+                <li>Cataluña: Renta Garantizada de Ciudadanía</li>
+                <li>Madrid, Andalucía, Asturias… cada una la suya</li>
+              </ul>
+            </div>
+            <div class="ayuda-block">
+              <div class="ayuda-block-title">Dónde solicitarlas</div>
+              <ul>
+                <li>Servicios Sociales de tu Ayuntamiento</li>
+                <li>Web de Bienestar Social de tu CCAA</li>
+                <li>Trabajador social de referencia</li>
+                <li>Compatibles con el IMV en muchos casos</li>
+              </ul>
+            </div>
+          </div>
+          <div class="ayuda-footer">
+            <span class="ayuda-where">📍 Servicios Sociales municipales</span>
+            <a class="ayuda-link" href="https://www.mdsocialesa2030.gob.es" target="_blank">Ministerio SS →</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ===== INMIGRACIÓN ===== -->
+    <div class="cat-section" id="inmigracion">
+      <div class="cat-header" onclick="toggle(this)">
+        <span class="cat-emoji">🌍</span>
+        <div class="cat-title-wrap">
+          <div class="cat-title">Inmigración</div>
+          <div class="cat-subtitle">Permisos, regularización y ayudas</div>
+        </div>
+        <span class="cat-toggle">▼</span>
+      </div>
+      <div class="cat-body">
+
+        <div class="ayuda" data-tags="arraigo social laboral familiar residencia permiso extranjero inmigrante regularizacion">
+          <div class="ayuda-top">
+            <div class="ayuda-name">Arraigo (Social, Laboral y Familiar)</div>
+            <div class="ayuda-importe">Autorización de residencia</div>
+          </div>
+          <div class="ayuda-desc">Las vías principales para regularizar la situación en España sin salir del país. Hay tres tipos según la situación personal y familiar.</div>
+          <div class="ayuda-grid">
+            <div class="ayuda-block">
+              <div class="ayuda-block-title">Tipos de arraigo</div>
+              <ul>
+                <li>Social: 3 años en España + informe de integración</li>
+                <li>Laboral: 2 años + relación laboral demostrada</li>
+                <li>Familiar: padre/madre de menor español</li>
+                <li>Arraigo para formación (desde 2022)</li>
+              </ul>
+            </div>
+            <div class="ayuda-block">
+              <div class="ayuda-block-title">Documentación común</div>
+              <ul>
+                <li>Pasaporte vigente</li>
+                <li>Padrón municipal (continuado)</li>
+                <li>Antecedentes penales del país de origen</li>
+                <li>Contrato de trabajo o informe social</li>
+              </ul>
+            </div>
+          </div>
+          <div class="ayuda-footer">
+            <span class="ayuda-where">📍 Oficina de Extranjería de tu provincia</span>
+            <a class="ayuda-link" href="https://extranjeros.inclusion.gob.es" target="_blank">Extranjería →</a>
+          </div>
+        </div>
+
+        <div class="ayuda" data-tags="refugiado asilo proteccion internacional CEAR acogida humanitaria">
+          <div class="ayuda-top">
+            <div class="ayuda-name">Protección Internacional (Asilo)</div>
+            <div class="ayuda-importe">Acogida + ayudas</div>
+          </div>
+          <div class="ayuda-desc">Para personas que huyen de persecución o guerra. Mientras se tramita el expediente (puede durar años) se tiene acceso a alojamiento, manutención, cursos de idioma y orientación laboral.</div>
+          <div class="ayuda-grid">
+            <div class="ayuda-block">
+              <div class="ayuda-block-title">Sistema de acogida</div>
+              <ul>
+                <li>Fase I: Centro de acogida (alojamiento, comida)</li>
+                <li>Fase II: Piso de acogida con mayor autonomía</li>
+                <li>Fase III: Apoyo a la integración</li>
+                <li>Acceso a sanidad y educación desde el primer día</li>
+              </ul>
+            </div>
+            <div class="ayuda-block">
+              <div class="ayuda-block-title">Dónde pedir asilo</div>
+              <ul>
+                <li>En frontera o puerto de entrada</li>
+                <li>Comisaría de Policía (interior del país)</li>
+                <li>OAR (Oficina de Asilo y Refugio, Madrid)</li>
+                <li>Con ayuda de CEAR, Acnur o Cruz Roja</li>
+              </ul>
+            </div>
+          </div>
+          <div class="ayuda-footer">
+            <span class="ayuda-where">📍 OAR Madrid / Comisaría Nacional de Policía</span>
+            <a class="ayuda-link" href="https://cear.es" target="_blank">CEAR →</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ===== VIOLENCIA DE GÉNERO ===== -->
+    <div class="cat-section" id="violencia">
+      <div class="cat-header" onclick="toggle(this)">
+        <span class="cat-emoji">💜</span>
+        <div class="cat-title-wrap">
+          <div class="cat-title">Violencia de Género</div>
+          <div class="cat-subtitle">Ayudas económicas, recursos y protección</div>
+        </div>
+        <span class="cat-toggle">▼</span>
+      </div>
+      <div class="cat-body">
+
+        <div class="ayuda" data-tags="ayuda economica victima violencia genero articulo 27 ley organica">
+          <div class="ayuda-top">
+            <div class="ayuda-name">Ayuda económica especial (Art. 27 LO 1/2004)</div>
+            <div class="ayuda-importe">~6.500 € pago único</div>
+          </div>
+          <div class="ayuda-desc">Pago único para víctimas de violencia de género con especiales dificultades para encontrar empleo. Equivale a 6 meses del subsidio de desempleo.</div>
+          <div class="ayuda-grid">
+            <div class="ayuda-block">
+              <div class="ayuda-block-title">Requisitos</div>
+              <ul>
+                <li>Ser víctima acreditada (orden de protección o resolución fiscal)</li>
+                <li>Carecer de rentas superiores al 75% del SMI</li>
+                <li>Especiales dificultades para obtener empleo</li>
+                <li>Inscrita como demandante de empleo</li>
+              </ul>
+            </div>
+            <div class="ayuda-block">
+              <div class="ayuda-block-title">Se amplía si…</div>
+              <ul>
+                <li>Tiene responsabilidades familiares: hasta 18 meses SMI</li>
+                <li>Con discapacidad ≥33%: hasta 24 meses</li>
+                <li>Discapacidad ≥33% + hijos: hasta 30 meses</li>
+                <li>Pago en cuotas mensuales o de una vez</li>
+              </ul>
+            </div>
+          </div>
+          <div class="ayuda-footer">
+            <span class="ayuda-where">📍 SEPE o Servicios Sociales</span>
+            <a class="ayuda-link" href="https://violenciagenero.igualdad.gob.es" target="_blank">Portal VdG →</a>
+          </div>
+        </div>
+
+        <div class="ayuda" data-tags="renta activa insercion RAI victima violencia genero paro trabajo">
+          <div class="ayuda-top">
+            <div class="ayuda-name">Renta Activa de Inserción para víctimas VdG</div>
+            <div class="ayuda-importe">~570 €/mes</div>
+          </div>
+          <div class="ayuda-desc">Las víctimas de violencia de género tienen acceso preferente a la RAI sin necesidad de tener 45 años ni estar en desempleo de larga duración como requieren otros colectivos.</div>
+          <div class="ayuda-grid">
+            <div class="ayuda-block">
+              <div class="ayuda-block-title">Requisitos específicos</div>
+              <ul>
+                <li>Acreditación de víctima (orden de protección)</li>
+                <li>Ingresos inferiores al 75% del SMI</li>
+                <li>Desempleada e inscrita en el SEPE</li>
+                <li>No hay requisito de edad mínima</li>
+              </ul>
+            </div>
+            <div class="ayuda-block">
+              <div class="ayuda-block-title">Beneficios adicionales</div>
+              <ul>
+                <li>Duración: 11 meses (renovable hasta 3 veces)</li>
+                <li>Compatible con trabajo a tiempo parcial</li>
+                <li>Alta gratuita en SS si empieza a trabajar</li>
+                <li>Prioridad en programas de formación</li>
+              </ul>
+            </div>
+          </div>
+          <div class="ayuda-footer">
+            <span class="ayuda-where">📍 SEPE</span>
+            <a class="ayuda-link" href="https://sede.sepe.es" target="_blank">Solicitar →</a>
+          </div>
+        </div>
+
+        <div class="ayuda" data-tags="016 telefono violencia genero ayuda emergencia denuncia recursos">
+          <div class="ayuda-top">
+            <div class="ayuda-name">Recursos de emergencia y atención</div>
+            <div class="ayuda-importe">Gratuitos y urgentes</div>
+          </div>
+          <div class="ayuda-desc">Recursos inmediatos disponibles las 24 horas. Si estás en peligro, llama al 016 (no aparece en la factura del teléfono).</div>
+          <div class="ayuda-grid">
+            <div class="ayuda-block">
+              <div class="ayuda-block-title">Teléfonos clave</div>
+              <ul>
+                <li>016 — Violencia de género (24h, gratuito)</li>
+                <li>112 — Emergencias generales</li>
+                <li>600 000 016 — WhatsApp del 016</li>
+                <li>016online@igualdad.gob.es — email</li>
+              </ul>
+            </div>
+            <div class="ayuda-block">
+              <div class="ayuda-block-title">Otros recursos</div>
+              <ul>
+                <li>Casas de acogida (plaza urgente)</li>
+                <li>Pisos tutelados de transición</li>
+                <li>Asistencia jurídica gratuita</li>
+                <li>Puntos de Atención a Víctimas (PAV)</li>
+              </ul>
+            </div>
+          </div>
+          <div class="ayuda-footer">
+            <span class="ayuda-where">📍 Llama al 016 ahora si lo necesitas</span>
+            <a class="ayuda-link" href="https://violenciagenero.igualdad.gob.es" target="_blank">Portal →</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ===== MAYORES ===== -->
+    <div class="cat-section" id="mayores">
+      <div class="cat-header" onclick="toggle(this)">
+        <span class="cat-emoji">🧓</span>
+        <div class="cat-title-wrap">
+          <div class="cat-title">Personas Mayores</div>
+          <div class="cat-subtitle">Teleasistencia, residencias y programas de envejecimiento activo</div>
+        </div>
+        <span class="cat-toggle">▼</span>
+      </div>
+      <div class="cat-body">
+
+        <div class="ayuda" data-tags="teleasistencia telefono mayor domicilio emergencia caida boton">
+          <div class="ayuda-top">
+            <div class="ayuda-name">Servicio de Teleasistencia</div>
+            <div class="ayuda-importe">Gratuito o tarifa reducida</div>
+          </div>
+          <div class="ayuda-desc">Dispositivo de ayuda que permite al mayor pedir asistencia inmediata con solo pulsar un botón. Incluye seguimiento y llamadas periódicas de bienestar.</div>
+          <div class="ayuda-grid">
+            <div class="ayuda-block">
+              <div class="ayuda-block-title">Quién puede pedirlo</div>
+              <ul>
+                <li>Mayores de 65 años que viven solos</li>
+                <li>Personas con discapacidad o dependencia</li>
+                <li>Con riesgo de caídas o problemas de salud</li>
+                <li>Preferencia para quienes están en el SAAD</li>
+              </ul>
+            </div>
+            <div class="ayuda-block">
+              <div class="ayuda-block-title">Cómo solicitarlo</div>
+              <ul>
+                <li>Servicios Sociales del Ayuntamiento</li>
+                <li>Cruz Roja ofrece el servicio en muchos municipios</li>
+                <li>A través de la valoración de dependencia</li>
+                <li>En muchos casos es gratuito para rentas bajas</li>
+              </ul>
+            </div>
+          </div>
+          <div class="ayuda-footer">
+            <span class="ayuda-where">📍 Ayuntamiento / Cruz Roja</span>
+            <a class="ayuda-link" href="https://www.imserso.es" target="_blank">IMSERSO →</a>
+          </div>
+        </div>
+
+        <div class="ayuda" data-tags="imserso vacaciones termalismo social mayores balneario viaje subvencionado">
+          <div class="ayuda-top">
+            <div class="ayuda-name">Programa de Turismo Social del IMSERSO</div>
+            <div class="ayuda-importe">Viajes desde ~150€</div>
+          </div>
+          <div class="ayuda-desc">Viajes y estancias en balnearios muy subvencionados para mayores de 65 años (o 60 jubilados). Una de las ayudas más demandadas y populares.</div>
+          <div class="ayuda-grid">
+            <div class="ayuda-block">
+              <div class="ayuda-block-title">Requisitos</div>
+              <ul>
+                <li>Pensionista de la Seguridad Social</li>
+                <li>65 años o más (60 si es pensionista)</li>
+                <li>Valerse por sí mismo (o con acompañante)</li>
+                <li>Solicitud en el plazo de cada convocatoria</li>
+              </ul>
+            </div>
+            <div class="ayuda-block">
+              <div class="ayuda-block-title">Tipos de programa</div>
+              <ul>
+                <li>Vacaciones en España (playa, montaña, ciudad)</li>
+                <li>Termalismo (balnearios terapéuticos)</li>
+                <li>Europa (destinos internacionales)</li>
+                <li>Viajes de 8 días en media pensión</li>
+              </ul>
+            </div>
+          </div>
+          <div class="ayuda-footer">
+            <span class="ayuda-where">📍 imserso.es — convocatoria anual (normalmente enero)</span>
+            <a class="ayuda-link" href="https://www.imserso.es/imserso_01/envejecimiento_activo/turismo/index.htm" target="_blank">Solicitar plaza →</a>
+          </div>
+        </div>
+
+        <div class="ayuda" data-tags="ayuda domicilio SAD mayor limpieza aseo personal tareas hogar">
+          <div class="ayuda-top">
+            <div class="ayuda-name">Servicio de Ayuda a Domicilio (SAD)</div>
+            <div class="ayuda-importe">Según renta familiar</div>
+          </div>
+          <div class="ayuda-desc">Servicio municipal que envía auxiliares al domicilio del mayor para ayudar con el aseo personal, limpieza del hogar, compras y acompañamiento.</div>
+          <div class="ayuda-grid">
+            <div class="ayuda-block">
+              <div class="ayuda-block-title">Qué incluye</div>
+              <ul>
+                <li>Aseo e higiene personal</li>
+                <li>Limpieza y orden del hogar</li>
+                <li>Preparación de comidas</li>
+                <li>Acompañamiento y gestiones</li>
+              </ul>
+            </div>
+            <div class="ayuda-block">
+              <div class="ayuda-block-title">Cómo pedirlo</div>
+              <ul>
+                <li>Servicios Sociales del Ayuntamiento</li>
+                <li>Con valoración de dependencia se obtiene gratis</li>
+                <li>Sin valoración: precio según renta (copago)</li>
+                <li>Disponible en todos los municipios</li>
+              </ul>
+            </div>
+          </div>
+          <div class="ayuda-footer">
+            <span class="ayuda-where">📍 Servicios Sociales municipales</span>
+            <a class="ayuda-link" href="https://www.imserso.es" target="_blank">IMSERSO →</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<footer>
+  <strong>AyudasYa</strong> — Guía informativa de ayudas del Estado español · Información orientativa, verifica siempre en las webs oficiales<br>
+  SEPE: sede.sepe.es · INSS: seg-social.es · IMSERSO: imserso.es · Ministerio Inclusión: inclusion.gob.es
+</footer>
+
+<script>
+  function toggle(header) {
+    const body = header.nextElementSibling;
+    const arrow = header.querySelector('.cat-toggle');
+    const isOpen = body.classList.contains('open');
+    body.classList.toggle('open', !isOpen);
+    arrow.classList.toggle('open', !isOpen);
+  }
+
+  function scrollTo(id) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    // Open the section
+    const body = el.querySelector('.cat-body');
+    const arrow = el.querySelector('.cat-toggle');
+    body.classList.add('open');
+    arrow.classList.add('open');
+    // Scroll
+    el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    // Update active nav
+    document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+    event.target.closest('.nav-item').classList.add('active');
+  }
+
+  function search(query) {
+    const q = query.toLowerCase().trim();
+    const sections = document.querySelectorAll('.cat-section');
+    const noResults = document.getElementById('noResults');
+    let anyVisible = false;
+
+    sections.forEach(section => {
+      if (!q) {
+        section.style.display = '';
+        return;
+      }
+      const ayudas = section.querySelectorAll('.ayuda');
+      let sectionHasResults = false;
+
+      ayudas.forEach(ayuda => {
+        const tags = ayuda.dataset.tags || '';
+        const text = ayuda.textContent.toLowerCase();
+        const match = tags.includes(q) || text.includes(q);
+        ayuda.style.display = match ? '' : 'none';
+        if (match) sectionHasResults = true;
+      });
+
+      section.style.display = sectionHasResults ? '' : 'none';
+      if (sectionHasResults) {
+        anyVisible = true;
+        // Open the body if there's a match
+        section.querySelector('.cat-body').classList.add('open');
+        section.querySelector('.cat-toggle').classList.add('open');
+      }
+    });
+
+    noResults.style.display = (!anyVisible && q) ? 'block' : 'none';
+  }
+
+  // Open first section by default
+  document.addEventListener('DOMContentLoaded', () => {
+    const first = document.querySelector('.cat-body');
+    if (first) first.classList.add('open');
+  });
+</script>
+</body>
+</html>
